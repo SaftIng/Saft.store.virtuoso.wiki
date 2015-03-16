@@ -1,5 +1,35 @@
 # Saft.store.virtuoso
 
+# Known problems
+
+Virtuoso 6.1.8 fucks up if you give him queries like:
+
+> SELECT * WHERE {Graph \<http://localhost/\> {\<http://s/\> \<http://p/\> ?foo.} }
+
+It will quite with a Fatal Error in PHP as followed. I guess its the missing FROM-clause or the Graph keyword inside the WHERE clause.
+
+```
+PHP Fatal error:  Out of memory (allocated 2621440) (tried to allocate 4294967293 bytes) in /home/k00ni/Documents/Saft/vendor/saft/saft-store-virtuoso/src/Saft/Store/SparqlStore/Virtuoso.php on line 321
+PHP Stack trace:
+PHP   1. {main}() /usr/bin/phpunit:0
+PHP   2. PHPUnit_TextUI_Command::main() /usr/bin/phpunit:619
+PHP   3. PHPUnit_TextUI_Command->run() phar:///usr/bin/phpunit/phpunit/TextUI/Command.php:129
+PHP   4. PHPUnit_TextUI_TestRunner->doRun() phar:///usr/bin/phpunit/phpunit/TextUI/Command.php:176
+PHP   5. PHPUnit_Framework_TestSuite->run() /home/k00ni/Documents/Saft/vendor/saft/saft-store-virtuoso/vendor/phpunit/phpunit/src/TextUI/TestRunner.php:402
+PHP   6. PHPUnit_Framework_TestSuite->run() /home/k00ni/Documents/Saft/vendor/saft/saft-store-virtuoso/vendor/phpunit/phpunit/src/Framework/TestSuite.php:716
+PHP   7. PHPUnit_Framework_TestCase->run() /home/k00ni/Documents/Saft/vendor/saft/saft-store-virtuoso/vendor/phpunit/phpunit/src/Framework/TestSuite.php:716
+PHP   8. PHPUnit_Framework_TestResult->run() /home/k00ni/Documents/Saft/vendor/saft/saft-store-virtuoso/vendor/phpunit/phpunit/src/Framework/TestCase.php:693
+PHP   9. PHPUnit_Framework_TestCase->runBare() /home/k00ni/Documents/Saft/vendor/saft/saft-store-virtuoso/vendor/phpunit/phpunit/src/Framework/TestResult.php:609
+PHP  10. PHPUnit_Framework_TestCase->runTest() /home/k00ni/Documents/Saft/vendor/saft/saft-store-virtuoso/vendor/phpunit/phpunit/src/Framework/TestCase.php:737
+PHP  11. ReflectionMethod->invokeArgs() /home/k00ni/Documents/Saft/vendor/saft/saft-store-virtuoso/vendor/phpunit/phpunit/src/Framework/TestCase.php:860
+PHP  12. Saft\Store\SparqlStore\VirtuosoIntegrationTest->testQuery2() /home/k00ni/Documents/Saft/vendor/saft/saft-store-virtuoso/vendor/phpunit/phpunit/src/Framework/TestCase.php:860
+PHP  13. Saft\Store\SparqlStore\Virtuoso->query() /home/k00ni/Documents/Saft/vendor/saft/saft-store-virtuoso/test/integration/Saft/Store/SparqlStore/VirtuosoIntegrationTest.php:265
+PHP  14. PDOStatement->execute() /home/k00ni/Documents/Saft/vendor/saft/saft-store-virtuoso/src/Saft/Store/SparqlStore/Virtuoso.php:321
+```
+
+
+---
+
 **Copied from https://github.com/AKSW/OntoWiki/wiki/VirtuosoBackend**; we have to adapt the content for our purposes.
 
 # Virtusoso Backend
